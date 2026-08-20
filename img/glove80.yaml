@@ -54,7 +54,7 @@ layers:
   - V
   - B
   - $$mdi:apple-keyboard-shift$$
-  - {t: $$num-nav$$, h: Num/Nav, type: info}
+  - Ctrl
   - {t: '$$mdi:monitor-dashboard$$', h: Meta, type: info}
   - RIGHT GUI
   - {t: $$num-nav$$, h: Num/Nav, type: info}
