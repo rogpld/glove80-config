@@ -33,7 +33,7 @@ layers:
   - L
   - U
   - Y
-  - {t: ., s: ':'}
+  - ;
   - ''
   - Esc
   - A
@@ -61,9 +61,9 @@ layers:
   - $$mdi:apple-keyboard-shift$$
   - K
   - M
-  - {t: ',', s: ;}
-  - {t: ., s: ':'}
-  - {t: '?', s: '!'}
+  - <
+  - '>'
+  - /
   - ''
   - Reset
   - {t: $$moergo$$, h: Magic, type: info}
