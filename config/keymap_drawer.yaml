@@ -150,6 +150,50 @@ parse_config:
       hold: Gaming
       type: info
 
+    # Emacs commands
+    '&em_save': 'Save'
+    '&em_write': 'Save as'
+    '&em_find': 'Open'
+    '&em_buf': 'Buffer'
+    '&em_bufs': 'Buffers'
+    '&em_kill': 'Close'
+    '&em_revert': 'Reload'
+    '&em_win1': 'Win 1'
+    '&em_win2': 'Win below'
+    '&em_win3': 'Win right'
+    '&em_proj': 'Proj file'
+    '&em_grep': 'Grep'
+    '&em_home': '~/'
+    '&em_line': 'Line'
+    '&em_imenu': 'Imenu'
+    '&em_outline': 'Outline'
+    '&em_pop': 'Last mark'
+    '&kp LC(EQUAL)': 'Expand'
+    '&kp LC(G)': 'Quit'
+    '&kp LC(SPACE)': 'Mark'
+    '&kp LC(SLASH)': 'Undo'
+    '&kp LC(DOT)': 'Embark'
+    '&kp LA(X)': 'M-x'
+    '&kp LA(O)': 'Ace win'
+    '&kp LA(B)': 'Word ←'
+    '&kp LA(F)': 'Word →'
+    '&kp LC(LA(B))': 'Sexp ←'
+    '&kp LC(LA(F))': 'Sexp →'
+    '&kp LA(LT)': 'Top'
+    '&kp LA(GT)': 'Bottom'
+    '&kp LA(W)': 'Copy'
+    '&kp LA(Y)': 'Paste old'
+    '&kp LA(D)': 'Cut word →'
+    '&kp LA(BACKSPACE)': 'Cut word ←'
+    '&kp LA(N4)': 'WS 4'
+    '&kp LA(N5)': 'WS 5'
+    '&kp LA(N6)': 'WS 6'
+    '&kp LA(N7)': 'WS 7'
+    '&kp LA(N8)': 'WS 8'
+    '&kp LA(N9)': 'WS 9'
+    '&kp LA(N0)': 'WS 0'
+    '&tilde_grave': { tap: '~', shifted: '`' }
+
     # Moergo behavior
     '&magic 5 0':
       tap: $$moergo$$
@@ -196,7 +240,7 @@ parse_config:
 
     LALT: &lalt Alt
     LEFT_ALT: *lalt
-    RALT: &ralt AltGr # UK layout
+    RALT: &ralt AltGr
     RIGHT_ALT: *ralt
     LCTRL: &ctrl Ctrl
     LEFT_CONTROL: *ctrl
@@ -231,14 +275,13 @@ parse_config:
     SQT: "'"
     APOSTROPHE: "'"
     APOS: "'"
-    AT_SIGN: '"' # UK layout
-    AT: '"' # UK layout
+    AT_SIGN: '@'
+    AT: '@'
 
-    HASH: '£' # UK layout
-    POUND: '£' # UK layout
+    HASH: '#'
+    POUND: '#'
     DOLLAR: $
     DLLR: $
-    'RA(N4)': € # UK layout
 
     PERCENT: '%'
     PRCNT: '%'
@@ -255,8 +298,8 @@ parse_config:
     UNDER: _
     SLASH: /
     FSLH: /
-    DOUBLE_QUOTES: '@' # UK layout
-    DQT: '@' # UK layout
+    DOUBLE_QUOTES: '"'
+    DQT: '"'
 
     LEFT_PARENTHESIS: (
     LPAR: (
@@ -275,28 +318,27 @@ parse_config:
     GREATER_THAN: '>'
     GT: '>'
 
-    # This block is kinda funky on UK layout:
-    BACKSLASH: &hash '#' # UK layout
-    BSLH: *hash
-    NUHS: *hash
-    NON_US_HASH: *hash
-    PIPE: '~' # UK layout
-    TILDE2: '~' # UK layout
-    NON_US_BSLH: '\'
-    NON_US_BACKSLASH: '\'
-    PIPE2: '|'
+    BACKSLASH: &bslh '\'
+    BSLH: *bslh
+    NUHS: *bslh
+    NON_US_HASH: *bslh
+    PIPE: '|'
+    TILDE2: '|'
+    NON_US_BSLH: '<'
+    NON_US_BACKSLASH: '<'
+    PIPE2: '>'
     GRAVE: '`'
-    TILDE: '¬' # UK layout
+    TILDE: '~'
 
     N1:
       tap: 1
       shifted: '!'
     N2:
       tap: 2
-      shifted: '"' # UK layout
+      shifted: '@'
     N3:
       tap: 3
-      shifted: '£' # UK layout
+      shifted: '#'
     N4:
       tap: 4
       shifted: '$'

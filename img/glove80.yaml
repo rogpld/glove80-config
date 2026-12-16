@@ -13,8 +13,8 @@ layers:
   - F10
   - '='
   - {t: '1', s: '!'}
-  - {t: '2', s: '"'}
-  - {t: '3', s: £}
+  - {t: '2', s: '@'}
+  - {t: '3', s: '#'}
   - {t: '4', s: $}
   - {t: '5', s: '%'}
   - {t: '6', s: ^}
@@ -22,8 +22,8 @@ layers:
   - {t: '8', s: '*'}
   - {t: '9', s: (}
   - {t: '0', s: )}
-  - F12
-  - $$mdi:keyboard-tab$$
+  - \
+  - {t: '$$mdi:keyboard-tab$$', h: '$$mdi:monitor-dashboard$$'}
   - Q
   - W
   - F
@@ -33,9 +33,9 @@ layers:
   - L
   - U
   - Y
-  - ;
-  - ''
-  - Esc
+  - {t: ;, h: symbols}
+  - '-'
+  - {t: Esc, h: navigation}
   - A
   - R
   - S
@@ -46,24 +46,24 @@ layers:
   - E
   - I
   - O
-  - {t: '-', s: /}
-  - ¬
+  - ''''
+  - {t: '~', s: '`'}
   - Z
   - X
   - C
   - V
   - B
   - $$mdi:apple-keyboard-shift$$
-  - Ctrl
+  - {t: '$$mdi:backspace-reverse-outline$$', h: emacs}
   - {t: '$$mdi:monitor-dashboard$$', h: Meta, type: info}
-  - RIGHT GUI
+  - qwerty
   - Ctrl
   - $$mdi:apple-keyboard-shift$$
   - K
   - M
   - ','
   - .
-  - /
+  - {t: /, h: emacs}
   - ''
   - Reset
   - {t: $$moergo$$, h: Magic, type: info}
@@ -71,15 +71,15 @@ layers:
   - ''
   - ''
   - $$mdi:keyboard-space$$
-  - $$mdi:backspace-reverse-outline$$
+  - Ctrl
   - Alt
-  - AltGr
+  - Alt
   - $$mdi:backspace$$
-  - $$mdi:keyboard-return$$
+  - {t: '$$mdi:keyboard-return$$', h: symbols}
   - ''
   - ''
-  - ''
-  - AltGr
+  - '['
+  - ']'
   - {t: '$$mdi:keyboard-outline$$', h: Qwerty, type: info}
   qwerty:
   - {t: '$$mdi:chevron-down$$', type: trans}
@@ -126,7 +126,7 @@ layers:
   - J
   - K
   - L
-  - ;
+  - {t: ;, h: symbols}
   - {t: '$$mdi:chevron-down$$', type: trans}
   - {t: '$$mdi:chevron-down$$', type: trans}
   - Z
@@ -137,14 +137,14 @@ layers:
   - {t: '$$mdi:chevron-down$$', type: trans}
   - {t: '$$mdi:chevron-down$$', type: trans}
   - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: RIGHT GUI, type: held}
   - {t: '$$mdi:chevron-down$$', type: trans}
   - {t: '$$mdi:chevron-down$$', type: trans}
   - N
   - M
   - ','
   - .
-  - /
+  - {t: /, h: emacs}
   - {t: '$$mdi:chevron-down$$', type: trans}
   - {t: '$$mdi:chevron-down$$', type: trans}
   - {t: '$$mdi:chevron-down$$', type: trans}
@@ -174,58 +174,57 @@ layers:
   - {t: '$$mdi:chevron-down$$', type: trans}
   - {t: '$$mdi:chevron-down$$', type: trans}
   - {t: '$$mdi:chevron-down$$', type: trans}
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - F11
   - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - '`'
-  - <
-  - '>'
-  - '"'
-  - £
-  - ':'
-  - '%'
-  - '['
-  - ']'
-  - ^
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - '~'
-  - '-'
-  - +
-  - '='
-  - '#'
-  - '?'
   - '!'
-  - (
-  - )
-  - '&'
   - '@'
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - \
-  - /
-  - '*'
-  - ''''
-  - €
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - ''
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - ''
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - ;
-  - $
   - '{'
   - '}'
   - '|'
+  - $$mdi:arrow-up-bold$$
+  - {t: '7', s: '&'}
+  - {t: '8', s: '*'}
+  - {t: '9', s: (}
+  - {t: '*', type: held}
+  - F12
+  - '-'
+  - '#'
+  - $
+  - (
+  - )
+  - '`'
+  - $$mdi:arrow-down-bold$$
+  - {t: '4', s: $}
+  - {t: '5', s: '%'}
+  - {t: '6', s: ^}
+  - {t: +, type: held alternate}
+  - '%'
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - '='
+  - ^
+  - '['
+  - ']'
+  - '~'
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {type: held alternate}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - '&'
+  - {t: '1', s: '!'}
+  - {t: '2', s: '@'}
+  - {t: '3', s: '#'}
   - {t: '$$mdi:chevron-down$$', type: trans}
   - {t: '$$mdi:chevron-down$$', type: trans}
   - {t: '$$mdi:chevron-down$$', type: trans}
@@ -238,10 +237,11 @@ layers:
   - {t: '$$mdi:chevron-down$$', type: trans}
   - {t: '$$mdi:chevron-down$$', type: trans}
   - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {type: held alternate}
+  - {t: '0', s: )}
+  - .
+  - '@'
+  - '='
   - {t: '$$mdi:chevron-down$$', type: trans}
   navigation:
   - {t: '$$mdi:chevron-down$$', type: trans}
@@ -278,7 +278,7 @@ layers:
   - $$mdi:chevron-double-right$$
   - Pg Down
   - {t: '$$mdi:chevron-down$$', type: trans}
-  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {type: held}
   - {t: '0', s: F10}
   - {t: '4', s: F4}
   - {t: '5', s: F5}
@@ -309,9 +309,9 @@ layers:
   - Print
   - {t: '$$mdi:chevron-down$$', type: trans}
   - {t: '$$mdi:chevron-down$$', type: trans}
-  - €
+  - {t: '$$mdi:chevron-down$$', type: trans}
   - $
-  - £
+  - '#'
   - .
   - {t: '$$mdi:chevron-down$$', type: trans}
   - Esc
@@ -486,6 +486,168 @@ layers:
   - ''
   - ''
   - ''
+  emacs:
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - Expand
+  - Win 1
+  - Win below
+  - Win right
+  - WS 4
+  - WS 5
+  - WS 6
+  - WS 7
+  - WS 8
+  - WS 9
+  - WS 0
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - Cut word ←
+  - Save as
+  - Open
+  - Proj file
+  - Reload
+  - Word ←
+  - Outline
+  - Last mark
+  - Paste old
+  - Embark
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - Quit
+  - Sexp ←
+  - Grep
+  - Save
+  - Line
+  - Cut word →
+  - ~/
+  - Word →
+  - Sexp →
+  - Imenu
+  - Ace win
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - Undo
+  - M-x
+  - Buffers
+  - Copy
+  - Buffer
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {type: held}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {type: held alternate}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - Close
+  - Word ←
+  - Top
+  - Bottom
+  - {type: held alternate}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - Mark
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - Cut word ←
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  emacs_qwerty:
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - Cut word ←
+  - Save as
+  - Sexp →
+  - Grep
+  - Line
+  - Paste old
+  - Last mark
+  - Imenu
+  - Ace win
+  - Proj file
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - Sexp ←
+  - Save
+  - Cut word →
+  - Open
+  - Reload
+  - ~/
+  - Word ←
+  - Close
+  - Outline
+  - Embark
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - Undo
+  - M-x
+  - Buffers
+  - Copy
+  - Buffer
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {type: held}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {type: held}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - Word →
+  - Word ←
+  - Top
+  - Bottom
+  - {type: held}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
+  - {t: '$$mdi:chevron-down$$', type: trans}
 combos:
 - p: [52, 57]
   k: $$mdi:apple-keyboard-caps$$

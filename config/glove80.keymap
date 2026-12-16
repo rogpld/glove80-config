@@ -188,7 +188,7 @@
         mult_f11: mult_f11 {
             compatible = "zmk,behavior-mod-morph";
             label = "MULT_F11";
-            bindings = <&kp KP_MULTIPLY>, <&kp F11>;
+            bindings = <&kp STAR>, <&kp F11>;
 
             #binding-cells = <0>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
@@ -197,10 +197,53 @@
         eq_f12: eq_f12 {
             compatible = "zmk,behavior-mod-morph";
             label = "EQ_F12";
-            bindings = <&kp KP_EQUAL>, <&kp F12>;
+            bindings = <&kp EQUAL>, <&kp F12>;
 
             #binding-cells = <0>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        tilde_grave: tilde_grave {
+            compatible = "zmk,behavior-mod-morph";
+            label = "TILDE_GRAVE";
+            bindings = <&kp TILDE>, <&kp GRAVE>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        /* Layer keys on letters. Only the time decides, so fast typing such as "a/s" stays text.
+           The other keyboards use the same 200 ms. */
+        lt_text: layer_tap_text {
+            compatible = "zmk,behavior-hold-tap";
+            label = "LAYER_TAP_TEXT";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            bindings = <&mo>, <&kp>;
+        };
+
+        /* Layer keys that are not in the middle of a word. A key pressed and released while
+           this one is down turns on the layer at once. Tap, then hold, to repeat the key. */
+        lt_fast: layer_tap_fast {
+            compatible = "zmk,behavior-hold-tap";
+            label = "LAYER_TAP_FAST";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            bindings = <&mo>, <&kp>;
+        };
+
+        mt_fast: mod_tap_fast {
+            compatible = "zmk,behavior-hold-tap";
+            label = "MOD_TAP_FAST";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&kp>;
         };
 
         magic: magic_hold_tap {
@@ -221,6 +264,160 @@
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&rgb_ug RGB_STATUS>;
+        };
+
+        /* Emacs commands with more than one step. Single-step commands are plain &kp, so they repeat. */
+        em_save: em_save { /* C-x C-s */
+            label = "EM_SAVE";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LC(X) &kp LC(S)>;
+        };
+
+        em_write: em_write { /* C-x C-w */
+            label = "EM_WRITE";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LC(X) &kp LC(W)>;
+        };
+
+        em_find: em_find { /* C-x C-f */
+            label = "EM_FIND";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LC(X) &kp LC(F)>;
+        };
+
+        em_buf: em_buf { /* C-x b */
+            label = "EM_BUF";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LC(X) &kp B>;
+        };
+
+        em_bufs: em_bufs { /* C-x C-b */
+            label = "EM_BUFS";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LC(X) &kp LC(B)>;
+        };
+
+        em_kill: em_kill { /* C-x k */
+            label = "EM_KILL";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LC(X) &kp K>;
+        };
+
+        em_revert: em_revert { /* C-x x g */
+            label = "EM_REVERT";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LC(X) &kp X &kp G>;
+        };
+
+        em_win1: em_win1 { /* C-x 1 */
+            label = "EM_WIN1";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LC(X) &kp N1>;
+        };
+
+        em_win2: em_win2 { /* C-x 2 */
+            label = "EM_WIN2";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LC(X) &kp N2>;
+        };
+
+        em_win3: em_win3 { /* C-x 3 */
+            label = "EM_WIN3";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LC(X) &kp N3>;
+        };
+
+        em_proj: em_proj { /* C-x p f */
+            label = "EM_PROJ";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LC(X) &kp P &kp F>;
+        };
+
+        em_grep: em_grep { /* M-s r */
+            label = "EM_GREP";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LA(S) &kp R>;
+        };
+
+        em_home: em_home { /* ~/ */
+            label = "EM_HOME";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp TILDE &kp SLASH>;
+        };
+
+        em_line: em_line { /* M-g M-g */
+            label = "EM_LINE";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LA(G) &kp LA(G)>;
+        };
+
+        em_imenu: em_imenu { /* M-g i */
+            label = "EM_IMENU";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LA(G) &kp I>;
+        };
+
+        em_outline: em_outline { /* M-g o */
+            label = "EM_OUTLINE";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LA(G) &kp O>;
+        };
+
+        em_pop: em_pop { /* C-u C-SPC */
+            label = "EM_POP";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LC(U) &kp LC(SPACE)>;
         };
 
         bt_0: bt_profile_macro_0 {
@@ -264,50 +461,60 @@
         };
     };
 
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        /* QWERTY and Emacs together turn on the Emacs commands in QWERTY positions. */
+        emacs_on_qwerty {
+            if-layers = <1 6>;
+            then-layer = <7>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
         default_layer {
             bindings = <
-&kp F1      &kp F2      &kp F3  &kp F4  &kp F5                                                                                                         &kp F6  &kp F7     &kp F8   &kp F9     &kp F10
-&kp EQUAL   &kp N1      &kp N2  &kp N3  &kp N4  &kp N5                                                                                         &kp N6  &kp N7  &kp N8     &kp N9   &kp N0     &kp F12
-&kp TAB     &kp Q       &kp W   &kp F   &kp P   &kp G                                                                                          &kp J   &kp L   &kp U      &kp Y    &kp SEMI   &none
-&kp ESCAPE  &kp A       &kp R   &kp S   &kp T   &kp D                                                                                          &kp H   &kp N   &kp E      &kp I    &kp O      &dash_slash
-&kp TILDE   &kp Z       &kp X   &kp C   &kp V   &kp B   &smart_lshift  &kp LCTRL   &kp LEFT_META  &kp RIGHT_GUI  &kp RCTRL      &smart_rshift  &kp K   &kp M   &kp COMMA  &kp DOT  &kp SLASH  &none
-&sys_reset  &magic 5 0  &none   &none   &none           &kp SPACE      &kp DELETE  &kp LEFT_ALT   &kp RIGHT_ALT  &kp BACKSPACE  &kp ENTER              &none   &none      &none    &kp RALT   &tog 1
+&kp F1                 &kp F2      &kp F3  &kp F4  &kp F5                                                                                                                  &kp F6  &kp F7     &kp F8            &kp F9             &kp F10
+&kp EQUAL              &kp N1      &kp N2  &kp N3  &kp N4  &kp N5                                                                                                  &kp N6  &kp N7  &kp N8     &kp N9            &kp N0             &kp BACKSLASH
+&mt_fast LEFT_GUI TAB  &kp Q       &kp W   &kp F   &kp P   &kp G                                                                                                   &kp J   &kp L   &kp U      &kp Y             &lt_text 2 SEMI    &kp MINUS
+&lt_fast 3 ESCAPE      &kp A       &kp R   &kp S   &kp T   &kp D                                                                                                   &kp H   &kp N   &kp E      &kp I             &kp O              &kp SINGLE_QUOTE
+&tilde_grave           &kp Z       &kp X   &kp C   &kp V   &kp B   &smart_lshift  &lt_fast 6 DELETE  &kp LEFT_META  &mo 1         &kp RCTRL      &smart_rshift     &kp K   &kp M   &kp COMMA  &kp DOT           &lt_text 6 SLASH   &none
+&sys_reset             &magic 5 0  &none   &none   &none           &kp SPACE      &kp LCTRL          &kp LEFT_ALT   &kp LEFT_ALT  &kp BACKSPACE  &lt_fast 2 ENTER          &none   &none      &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &tog 1
             >;
         };
 
         qwerty_layer {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                                                                  &trans  &trans     &trans      &trans         &trans
-&trans  &trans  &trans  &trans  &trans  &trans                                                  &trans  &trans  &trans     &trans      &trans         &trans
-&trans  &kp Q   &kp W   &kp E   &kp R   &kp T                                                   &kp Y   &kp U   &kp I      &kp O       &kp P          &trans
-&trans  &kp A   &kp S   &kp D   &kp F   &kp G                                                   &kp H   &kp J   &kp K      &kp L       &kp SEMICOLON  &trans
-&trans  &kp Z   &kp X   &kp C   &kp V   &kp B   &trans  &trans  &trans  &trans  &trans  &trans  &kp N   &kp M   &kp COMMA  &kp PERIOD  &kp SLASH      &trans
-&trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans     &trans      &trans         &trans
+&trans  &trans  &trans  &trans  &trans                                                                         &trans  &trans     &trans      &trans            &trans
+&trans  &trans  &trans  &trans  &trans  &trans                                                         &trans  &trans  &trans     &trans      &trans            &trans
+&trans  &kp Q   &kp W   &kp E   &kp R   &kp T                                                          &kp Y   &kp U   &kp I      &kp O       &kp P             &trans
+&trans  &kp A   &kp S   &kp D   &kp F   &kp G                                                          &kp H   &kp J   &kp K      &kp L       &lt_text 2 SEMI   &trans
+&trans  &kp Z   &kp X   &kp C   &kp V   &kp B   &trans  &trans  &trans  &kp RIGHT_GUI  &trans  &trans  &kp N   &kp M   &kp COMMA  &kp PERIOD  &lt_text 6 SLASH  &trans
+&trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans  &trans         &trans  &trans          &trans  &trans     &trans      &trans            &trans
             >;
         };
 
         symbols_layer {
             bindings = <
-&trans  &trans                &trans     &trans        &trans                                                                                          &trans     &trans    &trans    &trans     &trans
-&trans  &trans                &trans     &trans        &trans          &trans                                                           &trans         &trans     &trans    &trans    &trans     &trans
-&trans  &kp GRAVE             &kp LT     &kp GT        &kp AT          &kp POUND                                                        &kp COLON      &kp PRCNT  &kp LBKT  &kp RBKT  &kp CARET  &trans
-&trans  &kp TILDE2            &kp MINUS  &kp PLUS      &kp EQUAL       &kp NON_US_HASH                                                  &kp QMARK      &kp EXCL   &kp LPAR  &kp RPAR  &kp AMPS   &kp DOUBLE_QUOTES
-&trans  &kp NON_US_BACKSLASH  &kp SLASH  &kp ASTERISK  &kp APOSTROPHE  &kp RA(N4)       &trans  &none   &trans  &trans  &none   &trans  &kp SEMICOLON  &kp DLLR   &kp LBRC  &kp RBRC  &kp PIPE2  &trans
-&trans  &trans                &trans     &trans        &trans                           &trans  &trans  &trans  &trans  &trans  &trans                 &trans     &trans    &trans    &trans     &trans
+&trans     &trans     &trans     &trans    &trans                                                                         &trans  &trans   &trans  &trans     &trans
+&trans     &kp F1     &kp F2     &kp F3    &kp F4    &kp F5                                                     &kp F6    &kp F7  &kp F8   &kp F9  &kp F10    &kp F11
+&trans     &kp EXCL   &kp AT     &kp LBRC  &kp RBRC  &kp PIPE                                                   &kp UP    &kp N7  &kp N8   &kp N9  &kp STAR   &kp F12
+&kp MINUS  &kp HASH   &kp DLLR   &kp LPAR  &kp RPAR  &kp GRAVE                                                  &kp DOWN  &kp N4  &kp N5   &kp N6  &kp PLUS   &kp PRCNT
+&trans     &kp EQUAL  &kp CARET  &kp LBKT  &kp RBKT  &kp TILDE  &trans  &trans  &trans  &trans  &trans  &trans  &kp AMPS  &kp N1  &kp N2   &kp N3  &trans     &trans
+&trans     &trans     &trans     &trans    &trans               &trans  &trans  &trans  &trans  &trans  &trans            &kp N0  &kp DOT  &kp AT  &kp EQUAL  &trans
             >;
         };
 
         navigation_layer {
             bindings = <
-&trans  &trans        &trans      &trans     &trans                                                                                        &trans             &trans            &trans           &trans           &trans
-&trans  &trans        &trans      &trans     &trans      &trans                                                                &trans      &trans             &trans            &trans           &trans           &trans
-&trans  &kp KP_PLUS   &sev_f7     &eight_f8  &nine_f9    &mult_f11                                                             &kp PG_UP   &kp LC(LEFT)       &kp UP_ARROW      &kp LC(RIGHT)    &kp PG_DN        &trans
-&trans  &zero_f10     &four_f4    &five_f5   &six_f6     &eq_f12                                                               &kp HOME    &kp LEFT_ARROW     &kp DOWN_ARROW    &kp RIGHT_ARROW  &kp END          &trans
-&trans  &kp KP_MINUS  &one_f1     &two_f2    &three_f3   &kp KP_SLASH  &trans  &tog 3      &trans  &trans  &tog 3      &trans  &kp DELETE  &kp C_VOLUME_DOWN  &kp C_MUTE        &kp C_VOLUME_UP  &kp PRINTSCREEN  &trans
-&trans  &kp RA(N4)    &kp DOLLAR  &kp POUND  &kp KP_DOT                &trans  &kp ESCAPE  &trans  &trans  &kp RETURN  &trans              &kp C_PREVIOUS     &kp C_PLAY_PAUSE  &kp C_NEXT       &trans           &trans
+&trans  &trans        &trans      &trans     &trans                                                                                       &trans             &trans            &trans           &trans           &trans
+&trans  &trans        &trans      &trans     &trans     &trans                                                                &trans      &trans             &trans            &trans           &trans           &trans
+&trans  &kp KP_PLUS   &sev_f7     &eight_f8  &nine_f9   &mult_f11                                                             &kp PG_UP   &kp LC(LEFT)       &kp UP_ARROW      &kp LC(RIGHT)    &kp PG_DN        &trans
+&trans  &zero_f10     &four_f4    &five_f5   &six_f6    &eq_f12                                                               &kp HOME    &kp LEFT_ARROW     &kp DOWN_ARROW    &kp RIGHT_ARROW  &kp END          &trans
+&trans  &kp KP_MINUS  &one_f1     &two_f2    &three_f3  &kp KP_SLASH  &trans  &tog 3      &trans  &trans  &tog 3      &trans  &kp DELETE  &kp C_VOLUME_DOWN  &kp C_MUTE        &kp C_VOLUME_UP  &kp PRINTSCREEN  &trans
+&trans  &trans        &kp DOLLAR  &kp POUND  &kp DOT                  &trans  &kp ESCAPE  &trans  &trans  &kp RETURN  &trans              &kp C_PREVIOUS     &kp C_PLAY_PAUSE  &kp C_NEXT       &trans           &trans
             >;
         };
 
@@ -330,6 +537,30 @@
 &bootloader  &rgb_ug RGB_SPD  &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &rgb_ug RGB_BRD  &rgb_ug RGB_EFF                                                   &none  &none  &none  &none  &none  &bootloader
 &sys_reset   &none            &none            &none            &none            &none            &bt_2  &bt_3  &none         &none  &none  &none  &none  &none  &none  &none  &none  &sys_reset
 &none        &none            &none            &none            &none                             &bt_0  &bt_1  &out OUT_USB  &none  &none  &none         &none  &none  &none  &none  &none
+            >;
+        };
+
+        /* Same letters as the emacs-layer repository (ErgoDox EZ, USB to USB converter). */
+        emacs_layer {
+            bindings = <
+&trans         &trans             &trans     &trans    &trans                                                                                                &trans       &trans         &trans      &trans       &trans
+&kp LC(EQUAL)  &em_win1           &em_win2   &em_win3  &kp LA(N4)  &kp LA(N5)                                                                    &kp LA(N6)  &kp LA(N7)   &kp LA(N8)     &kp LA(N9)  &kp LA(N0)   &trans
+&trans         &kp LA(BACKSPACE)  &em_write  &em_find  &em_proj    &em_revert                                                                    &kp LA(B)   &em_outline  &em_pop        &kp LA(Y)   &kp LC(DOT)  &trans
+&kp LC(G)      &kp LC(LA(B))      &em_grep   &em_save  &em_line    &kp LA(D)                                                                     &em_home    &kp LA(F)    &kp LC(LA(F))  &em_imenu   &kp LA(O)    &trans
+&trans         &kp LC(SLASH)      &kp LA(X)  &em_bufs  &kp LA(W)   &em_buf     &trans         &trans  &trans  &trans  &trans             &trans  &em_kill    &kp LA(B)    &kp LA(LT)     &kp LA(GT)  &trans       &trans
+&trans         &trans             &trans     &trans    &trans                  &kp LC(SPACE)  &trans  &trans  &trans  &kp LA(BACKSPACE)  &trans              &trans       &trans         &trans      &trans       &trans
+            >;
+        };
+
+        /* The same commands on the QWERTY letters. All other keys come from emacs_layer. */
+        emacs_qwerty_layer {
+            bindings = <
+&trans  &trans             &trans     &trans         &trans                                                                            &trans     &trans      &trans       &trans       &trans
+&trans  &trans             &trans     &trans         &trans     &trans                                                      &trans     &trans     &trans      &trans       &trans       &trans
+&trans  &kp LA(BACKSPACE)  &em_write  &kp LC(LA(F))  &em_grep   &em_line                                                    &kp LA(Y)  &em_pop    &em_imenu   &kp LA(O)    &em_proj     &trans
+&trans  &kp LC(LA(B))      &em_save   &kp LA(D)      &em_find   &em_revert                                                  &em_home   &kp LA(B)  &em_kill    &em_outline  &kp LC(DOT)  &trans
+&trans  &kp LC(SLASH)      &kp LA(X)  &em_bufs       &kp LA(W)  &em_buf     &trans  &trans  &trans  &trans  &trans  &trans  &kp LA(F)  &kp LA(B)  &kp LA(LT)  &kp LA(GT)   &trans       &trans
+&trans  &trans             &trans     &trans         &trans                 &trans  &trans  &trans  &trans  &trans  &trans             &trans     &trans      &trans       &trans       &trans
             >;
         };
     };

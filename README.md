@@ -16,13 +16,54 @@ The keyboard firmware can be built locally using `nix`, which is also used for [
 
 ### Base Layers
 
-The default base layer uses Colemak DH. Some punctuation is moved around using Mod Morphs, and useful stuff is placed on the thumb keys.
+The default base layer uses Colemak. The computer must use the US keyboard layout.
+
+Some keys have a second function when you hold them:
+
+| Hold | Function |
+|---|---|
+| `Delete` (left thumb) or `/` | Emacs layer |
+| `Enter` (right thumb) or `;` | Symbols layer |
+| `Esc` | Numbers and navigation layer |
+| `Tab` | Super |
+| Inner key of the right thumb (next to `Ctrl`) | Qwerty |
+
+To repeat one of these keys, tap it, and then hold it.
 
 ![Default](img/glove80_default.svg)
 
-There is a secondary Qwerty base layer available as a fallback:
+There is a secondary Qwerty base layer. Hold the inner key of the right thumb to use it for a short time. Press the key in the bottom right corner to keep it on, and press it again to go back to Colemak.
+
+The `;` and `/` holds work in this layer also, and the Emacs commands move to the Qwerty letters.
 
 ![Qwerty](img/glove80_qwerty.svg)
+
+### Emacs
+
+This layer sends Emacs commands. It uses the same letters as the `emacs-layer` repository, which the ErgoDox EZ and the USB to USB converter share.
+The thumb key leaves all the fingers free. The `/` key does the same as on the other keyboards.
+
+These commands are only on the Glove80:
+
+| Key | Sends | Action |
+|---|---|---|
+| `Esc` | `C-g` | Quit |
+| `Z` | `C-/` | Undo |
+| `M` | `M-b` | Back one word (below `N`, forward one word) |
+| `Backspace` | `M-DEL` | Cut the previous word |
+| `P` | `C-x p f` | Open a file in the project |
+| `R` | `M-s r` | Search in files (ripgrep) |
+| `;` | `C-.` | Embark |
+| `=` | `C-=` | Expand the region |
+
+Commands with one step repeat while you hold the key, for example `N` and `M`.
+The `H` key types `~/` without a space, because the US layout has no dead keys.
+
+![Emacs](img/glove80_emacs.svg)
+
+When the Qwerty layer is on:
+
+![Emacs on Qwerty](img/glove80_emacs_qwerty.svg)
 
 ### Gaming
 
@@ -32,13 +73,13 @@ A gaming layer extends Qwerty, shifting WASD to a more comfortable position.
 
 ### Symbols
 
-Readily accessible from a thumb key, the symbols layer attempts to find comfortable positions for commonly used programming symbols.
+The symbols layer has the same positions as the ErgoDox EZ: brackets on the left hand, and a number pad on the right hand.
 
 ![Symbols](img/glove80_symbols.svg)
 
 ### Numbers & Navigation
 
-Also on the thumb keys, a nav layer has a comfortable numpad and navigation keys.
+Hold `Esc` for the arrows and a number pad. While you hold it, press the thumb key `Delete` to lock the layer. Press it again to unlock the layer.
 
 ![Numbers & Navigation](img/glove80_navigation.svg)
 
