@@ -64,23 +64,23 @@ layers:
   - ','
   - .
   - {t: /, h: emacs}
-  - ''
-  - Reset
+  - Pg Up
+  - Home
   - {t: $$moergo$$, h: Magic, type: info}
-  - ''
-  - ''
-  - ''
+  - End
+  - $$mdi:arrow-left-bold$$
+  - $$mdi:arrow-right-bold$$
   - $$mdi:keyboard-space$$
   - Ctrl
   - Alt
   - Alt
   - $$mdi:backspace$$
   - {t: '$$mdi:keyboard-return$$', h: symbols}
-  - ''
-  - ''
+  - $$mdi:arrow-up-bold$$
+  - $$mdi:arrow-down-bold$$
   - '['
   - ']'
-  - {t: '$$mdi:keyboard-outline$$', h: Qwerty, type: info}
+  - Pg Down
   qwerty:
   - {t: '$$mdi:chevron-down$$', type: trans}
   - {t: '$$mdi:chevron-down$$', type: trans}
@@ -461,7 +461,7 @@ layers:
   - {t: '$$mdi:bluetooth$$', s: '2', type: info}
   - {t: '$$mdi:bluetooth$$', s: '3', type: info}
   - ''
-  - ''
+  - {t: '$$mdi:keyboard-outline$$', h: Qwerty, type: info}
   - ''
   - ''
   - ''

@@ -32,7 +32,7 @@ To repeat one of these keys, tap it, and then hold it.
 
 ![Default](img/glove80_default.svg)
 
-There is a secondary Qwerty base layer. Hold the inner key of the right thumb to use it for a short time. Press the key in the bottom right corner to keep it on, and press it again to go back to Colemak.
+There is a secondary Qwerty base layer. Hold the inner key of the right thumb to use it for a short time. To keep it on, hold `Magic` and press the same key. Do it again to go back to Colemak.
 
 The `;` and `/` holds work in this layer also, and the Emacs commands move to the Qwerty letters.
 
