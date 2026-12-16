@@ -1,0 +1,214 @@
+#!/usr/bin/env bash
+# Program the Glove80 and show its layers. Linux only. Run `./glove80 help`.
+set -euo pipefail
+
+root=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+cache=${XDG_CACHE_HOME:-$HOME/.cache}/glove80
+wait_s=${GLOVE80_WAIT:-600}      # time to put a half into programming mode
+restart_s=${GLOVE80_RESTART:-60} # time for a half to write the firmware and restart
+
+if [[ -t 1 ]]; then B=$'\e[1m' G=$'\e[32m' R=$'\e[31m' K=$'\e[30;43m' N=$'\e[0m'; else B='' G='' R='' K='' N=''; fi
+die() { echo "${R}Error:${N} $*" >&2; exit 1; }
+need() { for c in "$@"; do command -v "$c" >/dev/null || die "the command '$c' is not installed."; done; }
+
+usage() {
+  cat <<'TXT'
+Usage:
+  ./glove80 flash [left|right] [FILE.uf2]   Program the keyboard, right half first.
+                                            Without a file, use the newest build from GitHub.
+  ./glove80 show [LAYER]                    Draw a layer in the terminal.
+  ./glove80 keys                            Show the key combinations for programming mode.
+TXT
+}
+
+# ---- instructions
+
+keys_left() {
+  cat <<TXT
+
+      .   .   .   .   .
+      .   .   .   .   .   .
+      .   .   .  ${K} F ${N}  .   .        F: middle finger, the row above the home row
+      .   .   .   .   .   .
+      .   .   .   .   .   .
+     ${K} # ${N}  .   .   .   .            #: the key in the bottom left corner
+TXT
+}
+
+keys_right() {
+  cat <<TXT
+
+          .   .   .   .   .
+      .   .   .   .   .   .
+      .   .  ${K} U ${N}  .   .   .        U: middle finger, the row above the home row
+      .   .   .   .   .   .
+      .   .   .   .   .   .
+          .   .   .   .  ${K} # ${N}       #: the key in the bottom right corner
+TXT
+}
+
+instructions() {
+  local half=$1 letter=F
+  [[ $half == right ]] && letter=U
+  echo
+  echo "${B}Get the $half half ready${N}"
+  "keys_$half"
+  cat <<TXT
+
+  1. Switch off the $half half.
+  2. Connect the USB cable from the computer to the $half half.
+  3. Hold the two marked keys: $letter and the corner key.
+  4. While you hold them, switch on the $half half. Then release the keys.
+
+  The red light next to the power switch tells you the state:
+    slow pulse   ready
+    fast flash   no USB connection: try another cable, or a port without a hub
+    off or solid not ready: do the steps again
+TXT
+}
+
+# ---- firmware
+
+# Set $firmware to the newest successful build of main.
+download() {
+  need gh git
+  local repo run sha status
+  repo=$(git -C "$root" remote get-url origin | sed -E 's#^(https://|ssh://git@|git@)github.com[:/]##; s#\.git$##')
+  echo "Looking for the newest build of $repo ..."
+
+  # A build that still runs is newer than the last good one. Wait for it.
+  read -r run status < <(gh run list -R "$repo" -w Build -b main -L 1 --json databaseId,status -q '.[]|"\(.databaseId) \(.status)"') ||
+    die "GitHub shows no build. Run 'gh auth status', or give a .uf2 file."
+  if [[ $status != completed ]]; then
+    echo "A build is running. Waiting for it ..."
+    gh run watch -R "$repo" "$run" >/dev/null || true
+  fi
+  read -r run sha status < <(gh run list -R "$repo" -w Build -b main -L 1 --json databaseId,headSha,conclusion -q '.[]|"\(.databaseId) \(.headSha) \(.conclusion)"')
+  [[ $status == success ]] || die "the newest build did not succeed: gh run view -R $repo $run"
+
+  if ! git -C "$root" diff --quiet "$sha" -- config flake.lock 2>/dev/null; then
+    echo "${B}Warning:${N} your local files in config/ are different from this build."
+    echo "Push your changes or run 'git pull' if you want them to agree."
+  fi
+
+  firmware=$cache/$sha.uf2
+  if [[ ! -s $firmware ]]; then
+    local tmp found
+    mkdir -p "$cache"; tmp=$(mktemp -d "$cache/tmp.XXXXXX")
+    gh run download -R "$repo" "$run" -D "$tmp" ||
+      { rm -rf "$tmp"; die "the download failed. GitHub deletes old builds: start a new one with 'gh workflow run Build -R $repo'."; }
+    found=$(find "$tmp" -type f -name '*.uf2' -print -quit)
+    [[ -n $found ]] && mv "$found" "$firmware"
+    rm -rf "$tmp"
+    [[ -s $firmware ]] || die "the build has no .uf2 file."
+  fi
+  echo "Firmware: build of commit ${sha:0:7}"
+}
+
+check_uf2() {
+  [[ -s $1 ]] || die "no such file: $1"
+  [[ $(head -c 4 "$1") == UF2$'\n' || $(od -An -tx1 -N4 "$1" | tr -d ' ') == 5546320a ]] || die "not a UF2 firmware file: $1"
+}
+
+# ---- flash
+
+device() { lsblk -nrpo NAME,LABEL | awk -v l="$1" '$2 == l { print $1; exit }'; }
+
+# Wait for the drive of one half. Set $dev.
+wait_device() {
+  local label=$1 other=$2 warned='' end=$((SECONDS + wait_s))
+  printf '\nWaiting for the keyboard. To stop, press Control-C. '
+  while :; do
+    dev=$(device "$label")
+    [[ -n $dev ]] && { echo "${G}Found $dev${N}"; return; }
+    if [[ -z $warned && -n $(device "$other") ]]; then
+      printf '\n%s\n' "${R}This is the other half.${N} Switch it off, and use the half in the instructions."
+      warned=1
+    fi
+    ((SECONDS < end)) || die "no keyboard after $wait_s seconds."
+    printf .; sleep 1
+  done
+}
+
+# Set $mnt. The desktop can mount the drive at the same time, so look more than once.
+mount_device() {
+  local i err=''
+  for i in 1 2 3 4 5; do
+    mnt=$(findmnt -nro TARGET -S "$dev" | head -n 1) || true
+    mnt=$(printf '%b' "$mnt")
+    [[ -n $mnt ]] && return
+    err=$(udisksctl mount --no-user-interaction -b "$dev" 2>&1 >/dev/null) || true
+    sleep 1
+  done
+  die "cannot mount $dev. $err"
+}
+
+flash_half() {
+  local half=$1 label=GLV80RHBOOT other=GLV80LHBOOT i err=''
+  [[ $half == left ]] && label=GLV80LHBOOT other=GLV80RHBOOT
+  instructions "$half"
+  wait_device "$label" "$other"
+  mount_device
+  grep -qs Glove80 "$mnt/INFO_UF2.TXT" || die "$mnt is not a Glove80. Nothing was written."
+
+  echo "Writing the firmware. Do not disconnect the cable."
+  # The half restarts when it has the whole file, so cp can fail although all is well.
+  # The drive going away is the proof.
+  err=$({ cp -- "$firmware" "$mnt/glove80.uf2" && sync -f "$mnt"; } 2>&1) || true
+  for ((i = 0; i < restart_s; i++)); do
+    [[ -z $(device "$label") ]] && { echo "${G}The $half half accepted the firmware and restarted.${N}"; return; }
+    sleep 1
+  done
+  die "the $half half did not restart, so it does not have the new firmware. ${err:-Try again with another cable or port.}"
+}
+
+cmd_flash() {
+  local halves=(right left) a
+  firmware=''
+  for a in "$@"; do
+    case $a in
+      left | right) halves=("$a") ;;
+      -*) die "unknown option: $a" ;;
+      *) firmware=$a ;;
+    esac
+  done
+  need lsblk findmnt udisksctl
+  [[ -n $firmware ]] || download
+  check_uf2 "$firmware"
+
+  for a in "${halves[@]}"; do flash_half "$a"; done
+
+  if ((${#halves[@]} == 2)); then
+    echo; echo "${G}${B}Done.${N} Both halves have the same firmware. Leave the cable in the left half."
+  else
+    echo; echo "${G}${B}Done.${N} Make sure that the other half gets the same firmware."
+  fi
+  echo "If the right half does not type, switch both halves off and on."
+}
+
+# ---- show
+
+cmd_show() {
+  local layer=${1:-} svg l names=()
+  for svg in "$root"/img/glove80_*.svg; do l=${svg##*/glove80_}; names+=("${l%.svg}"); done
+  svg=$root/img/glove80_${layer:-default}.svg
+  [[ -f $svg ]] || die "no layer '$layer'. Layers: ${names[*]}"
+  need rsvg-convert
+  local png=(rsvg-convert -w 1400 -b white "$svg")
+  if [[ ${TERM:-} == *ghostty* || ${TERM:-} == *kitty* ]] && command -v kitten >/dev/null; then
+    "${png[@]}" | kitten icat --stdin=yes --align=left
+  elif command -v chafa >/dev/null; then
+    "${png[@]}" | chafa -
+  else
+    die "install 'chafa' to draw images in this terminal."
+  fi
+  echo "Layers: ${names[*]}"
+}
+
+case ${1:-help} in
+  flash) shift; cmd_flash "$@" ;;
+  show) shift; cmd_show "$@" ;;
+  keys) instructions right; instructions left ;;
+  help | -h | --help) usage ;;
+  *) usage >&2; exit 2 ;;
+esac

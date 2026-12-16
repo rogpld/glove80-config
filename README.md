@@ -93,7 +93,25 @@ As standard on all Glove80 keyboards, a Magic layer provider access to system ut
  
 ## Setup
 
-### Flashing Firmware
+### Program the keyboard
+
+On Linux, run this command and do the steps that it shows:
+
+```sh
+./glove80 flash
+```
+
+The command downloads the newest build of `main` from GitHub. It then waits for each half, the right half first, and copies the firmware to it.
+You need `gh` (logged in to GitHub) and `udisks2`.
+
+| Command | Use |
+|---|---|
+| `./glove80 flash FILE.uf2` | Use a firmware file on the computer |
+| `./glove80 flash left` | Program one half only |
+| `./glove80 keys` | Show the key combinations for programming mode |
+| `./glove80 show emacs` | Draw a layer in the terminal (needs `rsvg-convert`, and `kitten` or `chafa`) |
+
+### Flashing Firmware with Nix
 
 Before flashing, ensure `udisks2` is setup and enabled so that the keyboard can mount its bootloader storage device.
 
@@ -127,7 +145,7 @@ The keyboard will unmount when it has finished flashing.
 See the [user guide](https://docs.moergo.com/glove80-user-guide/customizing-key-layout/#putting-glove80-into-bootloader-for-firmware-loading) for more info.
 
 - Hold the `C6 R6` key (extreme bottom corner)
-- Also hold the `C3 R2` key (middle-finger; Colemak `F` or `U`, Qwerty `E` or `I`)
+- Also hold the `C3 R3` key (middle-finger; Colemak `F` or `U`, Qwerty `E` or `I`)
 - Power on the keyboard
 
 ![Activating bootloader](https://docs.moergo.com/glove80-user-guide/images/bootloader-power-up-method.png)
