@@ -196,7 +196,7 @@ cmd_show() {
   need rsvg-convert
   local png=(rsvg-convert -w 1400 -b white "$svg")
   if [[ ${TERM:-} == *ghostty* || ${TERM:-} == *kitty* ]] && command -v kitten >/dev/null; then
-    "${png[@]}" | kitten icat --stdin=yes --align=left
+    "${png[@]}" | kitten icat --stdin=yes --transfer-mode=stream --align=left
   elif command -v chafa >/dev/null; then
     "${png[@]}" | chafa -
   else
