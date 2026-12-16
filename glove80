@@ -114,9 +114,12 @@ check_uf2() {
 
 device() { lsblk -nrpo NAME,LABEL | awk -v l="$1" '$2 == l { print $1; exit }'; }
 
+# True if this half is connected as a normal keyboard, so not in programming mode.
+is_typing() { grep -qsix "Glove80 $1" /sys/bus/usb/devices/*/product; }
+
 # Wait for the drive of one half. Set $dev.
 wait_device() {
-  local label=$1 other=$2 warned='' end=$((SECONDS + wait_s))
+  local label=$1 other=$2 half=$3 warned='' told='' end=$((SECONDS + wait_s))
   printf '\nWaiting for the keyboard. To stop, press Control-C. '
   while :; do
     dev=$(device "$label")
@@ -124,6 +127,13 @@ wait_device() {
     if [[ -z $warned && -n $(device "$other") ]]; then
       printf '\n%s\n' "${R}This is the other half.${N} Switch it off, and use the half in the instructions."
       warned=1
+    fi
+    if [[ -z $told && $half == right ]] && is_typing left; then
+      printf '\n%s\n' "The computer still sees the left half as a keyboard. Make sure that the right half has its own data cable, or move the cable to it."
+      told=1
+    elif [[ -z $told ]] && is_typing "$half"; then
+      printf '\n%s\n' "The $half half is connected, but as a normal keyboard. Switch it off, and do steps 3 and 4."
+      told=1
     fi
     ((SECONDS < end)) || die "no keyboard after $wait_s seconds."
     printf .; sleep 1
@@ -147,7 +157,7 @@ flash_half() {
   local half=$1 label=GLV80RHBOOT other=GLV80LHBOOT i err=''
   [[ $half == left ]] && label=GLV80LHBOOT other=GLV80RHBOOT
   instructions "$half"
-  wait_device "$label" "$other"
+  wait_device "$label" "$other" "$half"
   mount_device
   grep -qs Glove80 "$mnt/INFO_UF2.TXT" || die "$mnt is not a Glove80. Nothing was written."
 

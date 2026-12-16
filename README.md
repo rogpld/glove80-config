@@ -91,6 +91,28 @@ As standard on all Glove80 keyboards, a Magic layer provider access to system ut
 
 ![Magic Layer](img/glove80_magic.svg)
  
+### Layer lights
+
+Each layer lights its own keys in its own colors. The Colemak layer stays dark to save power.
+The lights are on from the start. If you chose another light mode, hold `Magic` and press `L` to go back to this one.
+Hold `Magic` and press `P` for more brightness, or `T` for less.
+
+When you tap `Magic`, the left half shows its status for 10 seconds. This display covers the layer colors:
+
+| Keys | Meaning |
+|---|---|
+| `Tab` to `G` | Battery of the left half. More lit keys mean more charge. |
+| `Esc` to `D` | Battery of the right half. All red means no connection. |
+| `=` to `5` | Active layers |
+| `Space`, `Ctrl`, `Shift`, `Delete` | Bluetooth computers |
+| Left `Alt` | USB |
+
+Green means 40% or more, yellow means 20% to 39%, and red means less than 20%.
+
+The colors are in `underglow-layer` in `config/glove80.keymap`. When you move a key, move its color too.
+
+The official firmware does not have this function. `flake.nix` uses [pull request 36](https://github.com/moergo-sc/zmk/pull/36) of the MoErgo firmware, fixed to one commit.
+
 ## Setup
 
 ### Program the keyboard

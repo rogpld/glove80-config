@@ -420,6 +420,14 @@
             bindings = <&kp LC(U) &kp LC(SPACE)>;
         };
 
+        /* Light mode 4 shows the colors in underglow-layer. */
+        layer_lights: layer_lights {
+            label = "LAYER_LIGHTS";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_EFS_CMD 4 &rgb_ug RGB_ON>;
+        };
+
         bt_0: bt_profile_macro_0 {
             label = "BT_0";
             compatible = "zmk,behavior-macro";
@@ -531,12 +539,12 @@
 
         magic_layer {
             bindings = <
-&bt BT_CLR   &none            &none            &none            &none                                                                                      &none  &none  &none  &none  &bt BT_CLR_ALL
-&none        &none            &none            &none            &none            &none                                                              &none  &none  &none  &none  &none  &none
-&none        &rgb_ug RGB_SPI  &rgb_ug RGB_SAI  &rgb_ug RGB_HUI  &rgb_ug RGB_BRI  &rgb_ug RGB_TOG                                                    &none  &none  &none  &none  &none  &none
-&bootloader  &rgb_ug RGB_SPD  &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &rgb_ug RGB_BRD  &rgb_ug RGB_EFF                                                    &none  &none  &none  &none  &none  &bootloader
-&sys_reset   &none            &none            &none            &none            &none            &bt_2  &bt_3  &none         &tog 1  &none  &none  &none  &none  &none  &none  &none  &sys_reset
-&none        &none            &none            &none            &none                             &bt_0  &bt_1  &out OUT_USB  &none   &none  &none         &none  &none  &none  &none  &none
+&bt BT_CLR   &none            &none            &none            &none                                                                                      &none          &none  &none  &none  &bt BT_CLR_ALL
+&none        &none            &none            &none            &none            &none                                                              &none  &none          &none  &none  &none  &none
+&none        &rgb_ug RGB_SPI  &rgb_ug RGB_SAI  &rgb_ug RGB_HUI  &rgb_ug RGB_BRI  &rgb_ug RGB_TOG                                                    &none  &layer_lights  &none  &none  &none  &none
+&bootloader  &rgb_ug RGB_SPD  &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &rgb_ug RGB_BRD  &rgb_ug RGB_EFF                                                    &none  &none          &none  &none  &none  &bootloader
+&sys_reset   &none            &none            &none            &none            &none            &bt_2  &bt_3  &none         &tog 1  &none  &none  &none  &none          &none  &none  &none  &sys_reset
+&none        &none            &none            &none            &none                             &bt_0  &bt_1  &out OUT_USB  &none   &none  &none         &none          &none  &none  &none  &none
             >;
         };
 
@@ -562,6 +570,97 @@
 &trans  &kp LC(SLASH)      &kp LA(X)  &em_bufs       &kp LA(W)  &em_buf     &trans  &trans  &trans  &trans  &trans  &trans  &kp LA(F)  &kp LA(B)  &kp LA(LT)  &kp LA(GT)   &trans       &trans
 &trans  &trans             &trans     &trans         &trans                 &trans  &trans  &trans  &trans  &trans  &trans             &trans     &trans      &trans       &trans       &trans
             >;
+        };
+    };
+};
+
+/*
+ * Light color of each key in each layer. The Colemak layer is dark to save power.
+ * layer-id is the position of the layer in the keymap above, counted from 0.
+ * When you move a key in a layer, move its color too.
+ */
+#define UG_OFF    0x000000
+#define UG_WHITE  0x909090
+#define UG_RED    0xff0000
+#define UG_ORANGE 0xff4000
+#define UG_YELLOW 0xffa000
+#define UG_GREEN  0x00ff00
+#define UG_CYAN   0x00c0c0
+#define UG_BLUE   0x0030ff
+#define UG_PURPLE 0xa000ff
+
+/ {
+    underglow-layer {
+        qwerty {
+            bindings = <
+&ug UG_OFF  &ug UG_OFF    &ug UG_OFF    &ug UG_OFF    &ug UG_OFF                                                                                                        &ug UG_OFF    &ug UG_OFF    &ug UG_OFF    &ug UG_OFF    &ug UG_OFF
+&ug UG_OFF  &ug UG_OFF    &ug UG_OFF    &ug UG_OFF    &ug UG_OFF    &ug UG_OFF                                                                            &ug UG_OFF    &ug UG_OFF    &ug UG_OFF    &ug UG_OFF    &ug UG_OFF    &ug UG_OFF
+&ug UG_OFF  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE                                                                          &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_OFF
+&ug UG_OFF  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE                                                                          &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_OFF
+&ug UG_OFF  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_WHITE  &ug UG_OFF
+&ug UG_OFF  &ug UG_OFF    &ug UG_OFF    &ug UG_OFF    &ug UG_OFF                  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF                &ug UG_OFF    &ug UG_OFF    &ug UG_OFF    &ug UG_OFF    &ug UG_OFF
+            >;
+            layer-id = <1>;
+        };
+
+        symbols {
+            bindings = <
+&ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF                                                                                                           &ug UG_OFF    &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF
+&ug UG_OFF     &ug UG_WHITE   &ug UG_WHITE   &ug UG_WHITE   &ug UG_WHITE   &ug UG_WHITE                                                                           &ug UG_WHITE   &ug UG_WHITE  &ug UG_WHITE   &ug UG_WHITE   &ug UG_WHITE   &ug UG_WHITE
+&ug UG_OFF     &ug UG_YELLOW  &ug UG_YELLOW  &ug UG_ORANGE  &ug UG_ORANGE  &ug UG_YELLOW                                                                          &ug UG_GREEN   &ug UG_BLUE   &ug UG_BLUE    &ug UG_BLUE    &ug UG_YELLOW  &ug UG_WHITE
+&ug UG_YELLOW  &ug UG_YELLOW  &ug UG_YELLOW  &ug UG_ORANGE  &ug UG_ORANGE  &ug UG_YELLOW                                                                          &ug UG_GREEN   &ug UG_BLUE   &ug UG_BLUE    &ug UG_BLUE    &ug UG_YELLOW  &ug UG_YELLOW
+&ug UG_OFF     &ug UG_YELLOW  &ug UG_YELLOW  &ug UG_ORANGE  &ug UG_ORANGE  &ug UG_YELLOW  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_YELLOW  &ug UG_BLUE   &ug UG_BLUE    &ug UG_BLUE    &ug UG_OFF     &ug UG_OFF
+&ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF                    &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF                 &ug UG_BLUE   &ug UG_YELLOW  &ug UG_YELLOW  &ug UG_YELLOW  &ug UG_OFF
+            >;
+            layer-id = <2>;
+        };
+
+        navigation {
+            bindings = <
+&ug UG_OFF  &ug UG_OFF   &ug UG_OFF   &ug UG_OFF   &ug UG_OFF                                                                                                            &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF    &ug UG_OFF
+&ug UG_OFF  &ug UG_OFF   &ug UG_OFF   &ug UG_OFF   &ug UG_OFF   &ug UG_OFF                                                                                 &ug UG_OFF    &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF    &ug UG_OFF
+&ug UG_OFF  &ug UG_BLUE  &ug UG_BLUE  &ug UG_BLUE  &ug UG_BLUE  &ug UG_BLUE                                                                                &ug UG_GREEN  &ug UG_GREEN   &ug UG_GREEN   &ug UG_GREEN   &ug UG_GREEN  &ug UG_OFF
+&ug UG_OFF  &ug UG_BLUE  &ug UG_BLUE  &ug UG_BLUE  &ug UG_BLUE  &ug UG_BLUE                                                                                &ug UG_GREEN  &ug UG_GREEN   &ug UG_GREEN   &ug UG_GREEN   &ug UG_GREEN  &ug UG_OFF
+&ug UG_OFF  &ug UG_BLUE  &ug UG_BLUE  &ug UG_BLUE  &ug UG_BLUE  &ug UG_BLUE  &ug UG_OFF  &ug UG_ORANGE  &ug UG_OFF  &ug UG_OFF  &ug UG_ORANGE  &ug UG_OFF  &ug UG_RED    &ug UG_PURPLE  &ug UG_PURPLE  &ug UG_PURPLE  &ug UG_WHITE  &ug UG_OFF
+&ug UG_OFF  &ug UG_OFF   &ug UG_BLUE  &ug UG_BLUE  &ug UG_BLUE               &ug UG_OFF  &ug UG_WHITE   &ug UG_OFF  &ug UG_OFF  &ug UG_WHITE   &ug UG_OFF                &ug UG_PURPLE  &ug UG_PURPLE  &ug UG_PURPLE  &ug UG_OFF    &ug UG_OFF
+            >;
+            layer-id = <3>;
+        };
+
+        magic {
+            bindings = <
+&ug UG_RED  &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF                                                                                                             &ug UG_OFF    &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_RED
+&ug UG_OFF  &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF                                                                                  &ug UG_OFF  &ug UG_OFF    &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF
+&ug UG_OFF  &ug UG_YELLOW  &ug UG_YELLOW  &ug UG_YELLOW  &ug UG_YELLOW  &ug UG_YELLOW                                                                               &ug UG_OFF  &ug UG_GREEN  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF
+&ug UG_RED  &ug UG_YELLOW  &ug UG_YELLOW  &ug UG_YELLOW  &ug UG_YELLOW  &ug UG_YELLOW                                                                               &ug UG_OFF  &ug UG_OFF    &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_RED
+&ug UG_RED  &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_BLUE  &ug UG_BLUE  &ug UG_OFF   &ug UG_WHITE  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF    &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_RED
+&ug UG_OFF  &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF                    &ug UG_BLUE  &ug UG_BLUE  &ug UG_BLUE  &ug UG_OFF    &ug UG_OFF  &ug UG_OFF              &ug UG_OFF    &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF
+            >;
+            layer-id = <5>;
+        };
+
+        emacs {
+            bindings = <
+&ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF                                                                                                              &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF
+&ug UG_YELLOW  &ug UG_PURPLE  &ug UG_PURPLE  &ug UG_PURPLE  &ug UG_PURPLE  &ug UG_PURPLE                                                                             &ug UG_PURPLE  &ug UG_PURPLE  &ug UG_PURPLE  &ug UG_PURPLE  &ug UG_PURPLE  &ug UG_OFF
+&ug UG_OFF     &ug UG_RED     &ug UG_BLUE    &ug UG_BLUE    &ug UG_BLUE    &ug UG_BLUE                                                                               &ug UG_GREEN   &ug UG_GREEN   &ug UG_YELLOW  &ug UG_YELLOW  &ug UG_CYAN    &ug UG_OFF
+&ug UG_RED     &ug UG_GREEN   &ug UG_CYAN    &ug UG_BLUE    &ug UG_GREEN   &ug UG_RED                                                                                &ug UG_CYAN    &ug UG_GREEN   &ug UG_GREEN   &ug UG_GREEN   &ug UG_PURPLE  &ug UG_OFF
+&ug UG_OFF     &ug UG_YELLOW  &ug UG_CYAN    &ug UG_BLUE    &ug UG_YELLOW  &ug UG_BLUE    &ug UG_OFF     &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_RED     &ug UG_GREEN   &ug UG_GREEN   &ug UG_GREEN   &ug UG_OFF     &ug UG_OFF
+&ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF                    &ug UG_YELLOW  &ug UG_OFF  &ug UG_OFF  &ug UG_OFF  &ug UG_RED  &ug UG_OFF                 &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF     &ug UG_OFF
+            >;
+            layer-id = <6>;
+        };
+
+        emacs_qwerty {
+            bindings = <
+&trans  &trans         &trans       &trans        &trans                                                                                      &trans         &trans        &trans         &trans       &trans
+&trans  &trans         &trans       &trans        &trans         &trans                                                        &trans         &trans         &trans        &trans         &trans       &trans
+&trans  &ug UG_RED     &ug UG_BLUE  &ug UG_GREEN  &ug UG_CYAN    &ug UG_GREEN                                                  &ug UG_YELLOW  &ug UG_YELLOW  &ug UG_GREEN  &ug UG_PURPLE  &ug UG_BLUE  &trans
+&trans  &ug UG_GREEN   &ug UG_BLUE  &ug UG_RED    &ug UG_BLUE    &ug UG_BLUE                                                   &ug UG_CYAN    &ug UG_GREEN   &ug UG_RED    &ug UG_GREEN   &ug UG_CYAN  &trans
+&trans  &ug UG_YELLOW  &ug UG_CYAN  &ug UG_BLUE   &ug UG_YELLOW  &ug UG_BLUE   &trans  &trans  &trans  &trans  &trans  &trans  &ug UG_GREEN   &ug UG_GREEN   &ug UG_GREEN  &ug UG_GREEN   &trans       &trans
+&trans  &trans         &trans       &trans        &trans                       &trans  &trans  &trans  &trans  &trans  &trans                 &trans         &trans        &trans         &trans       &trans
+            >;
+            layer-id = <7>;
         };
     };
 };

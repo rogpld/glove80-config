@@ -192,6 +192,7 @@ parse_config:
     '&kp LA(N8)': 'WS 8'
     '&kp LA(N9)': 'WS 9'
     '&kp LA(N0)': 'WS 0'
+    '&layer_lights': Layer lights
     '&tilde_grave': { tap: '~', shifted: '`' }
 
     # Moergo behavior
