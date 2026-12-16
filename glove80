@@ -188,17 +188,32 @@ cmd_flash() {
 
 # ---- show
 
+# rsvg-convert does not draw icons that come from <use>. Copy each icon into its key.
+inline_icons() {
+  awk '
+    /^<defs>.*start glyphs/ { defs = 1; next }
+    defs && /^<\/defs>/ { defs = 0; next }
+    defs && /^<svg id="[^"]*">$/ { split($0, q, "\""); id = q[2]; next }
+    defs { icon[id] = icon[id] $0 "\n"; next }
+    /^<use href="#/ {
+      split($0, q, "\""); id = substr(q[2], 2)
+      tag = $0; sub(/^<use /, "<svg ", tag); sub(/\/>$/, ">", tag); gsub(/(xlink:)?href="[^"]*"/, "", tag)
+      printf "%s\n%s", tag, icon[id]; next   # the icon text has the closing </svg>
+    }
+    { print }
+  ' "$1"
+}
+
 cmd_show() {
   local layer=${1:-} svg l names=()
   for svg in "$root"/img/glove80_*.svg; do l=${svg##*/glove80_}; names+=("${l%.svg}"); done
   svg=$root/img/glove80_${layer:-default}.svg
   [[ -f $svg ]] || die "no layer '$layer'. Layers: ${names[*]}"
   need rsvg-convert
-  local png=(rsvg-convert -w 1400 -b white "$svg")
   if [[ ${TERM:-} == *ghostty* || ${TERM:-} == *kitty* ]] && command -v kitten >/dev/null; then
-    "${png[@]}" | kitten icat --stdin=yes --transfer-mode=stream --align=left
+    inline_icons "$svg" | rsvg-convert -w 1400 -b white | kitten icat --stdin=yes --transfer-mode=stream --align=left
   elif command -v chafa >/dev/null; then
-    "${png[@]}" | chafa -
+    inline_icons "$svg" | rsvg-convert -w 1400 -b white | chafa -
   else
     die "install 'chafa' to draw images in this terminal."
   fi
