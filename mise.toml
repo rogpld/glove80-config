@@ -1,0 +1,14 @@
+[tools]
+"uv" = "0.13.14"
+"gh" = "2.108.0"
+"yq" = "4.55.1"
+# Not in the mise registry
+"conda:chafa" = "1.18.3"
+"conda:librsvg" = "2.62.4"
+
+[env]
+_.python.venv = { path = ".venv", create = true, uv_create_args = ["--seed"] }
+
+[[watch_files]]
+patterns = ["uv.lock", "pyproject.toml"]
+run = "uv sync --quiet"

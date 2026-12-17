@@ -1,0 +1,10 @@
+[project]
+name = "glove80-config"
+version = "0.1.0"
+description = "ZMK configuration for the MoErgo Glove80"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    # The same version as in flake.lock. Other versions draw different images than CI.
+    "keymap-drawer==0.22.1",
+]
