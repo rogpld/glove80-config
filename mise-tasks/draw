@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+#MISE description="Draw the images in img/ from the keymap, as CI does (packages/draw.nix)"
+set -euo pipefail
+
+new=$(mktemp -d)
+trap 'rm -rf "$new"' EXIT
+
+keymap() { uv run --quiet --locked keymap --config config/keymap_drawer.yaml "$@"; }
+
+keymap parse --zmk-keymap config/glove80.keymap > "$new/glove80.yaml"
+keymap draw "$new/glove80.yaml" > "$new/glove80.svg"
+for layer in $(yq '.layers | keys | .[]' "$new/glove80.yaml"); do
+    keymap draw "$new/glove80.yaml" --select-layers "$layer" > "$new/glove80_$layer.svg"
+done
+
+rm -f img/glove80.yaml img/glove80.svg img/glove80_*.svg
+cp "$new"/* img/
