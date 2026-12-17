@@ -115,6 +115,22 @@ The official firmware does not have this function. `flake.nix` uses [pull reques
 
 ## Setup
 
+### Install the tools
+
+To install the tools for `./glove80` and for the layer images, run these commands in this repository. You need [mise](https://mise.jdx.dev).
+
+```sh
+mise trust
+mise install
+mise exec -- uv sync
+```
+
+The last command installs Keymap Drawer into `.venv`, from `pyproject.toml` and `uv.lock`.
+
+mise does not install `udisks2`, because it is a system service. Install it with the package manager of your system.
+
+To draw the layer images again after a change to the keymap, run `mise run draw`. GitHub also does this after each push.
+
 ### Program the keyboard
 
 On Linux, run this command and do the steps that it shows:
@@ -124,14 +140,14 @@ On Linux, run this command and do the steps that it shows:
 ```
 
 The command downloads the newest build of `main` from GitHub. It then waits for each half, the right half first, and copies the firmware to it.
-You need `gh` (logged in to GitHub) and `udisks2`.
+You need `udisks2`, and `gh` must be logged in to GitHub (`gh auth login`).
 
 | Command | Use |
 |---|---|
 | `./glove80 flash FILE.uf2` | Use a firmware file on the computer |
 | `./glove80 flash left` | Program one half only |
 | `./glove80 keys` | Show the key combinations for programming mode |
-| `./glove80 show emacs` | Draw a layer in the terminal (needs `rsvg-convert`, and `kitten` or `chafa`) |
+| `./glove80 show emacs` | Draw a layer in the terminal |
 
 ### Flashing Firmware with Nix
 
