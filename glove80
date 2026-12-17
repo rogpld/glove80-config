@@ -9,7 +9,14 @@ restart_s=${GLOVE80_RESTART:-60} # time for a half to write the firmware and res
 
 if [[ -t 1 ]]; then B=$'\e[1m' G=$'\e[32m' R=$'\e[31m' K=$'\e[30;43m' N=$'\e[0m'; else B='' G='' R='' K='' N=''; fi
 die() { echo "${R}Error:${N} $*" >&2; exit 1; }
-need() { for c in "$@"; do command -v "$c" >/dev/null || die "the command '$c' is not installed."; done; }
+need() { for c in "$@"; do command -v "$c" >/dev/null || die "the command '$c' is not installed. Run 'mise install' in $root."; done; }
+
+# Use the tools from mise.toml, also when mise is not active in this shell.
+use_mise() {
+  local vars
+  command -v mise >/dev/null || return 0
+  if vars=$(mise env -C "$root" -s bash); then eval "$vars"; fi
+}
 
 usage() {
   cat <<'TXT'
@@ -220,19 +227,27 @@ cmd_show() {
   svg=$root/img/glove80_${layer:-default}.svg
   [[ -f $svg ]] || die "no layer '$layer'. Layers: ${names[*]}"
   need rsvg-convert
+  # Draw at the size of the window in pixels, because scaling makes the labels blurred.
+  local size w=1400 h=1400
+  if size=$(kitten icat --print-window-size 2>/dev/null) && [[ $size =~ ^([1-9][0-9]*)x([1-9][0-9]*)$ ]]; then
+    w=${BASH_REMATCH[1]} h=${BASH_REMATCH[2]}
+  fi
+  render() { inline_icons "$svg" | rsvg-convert -w "$w" -h "$h" --keep-aspect-ratio -b white; }
+
   if [[ ${TERM:-} == *ghostty* || ${TERM:-} == *kitty* ]] && command -v kitten >/dev/null; then
-    inline_icons "$svg" | rsvg-convert -w 1400 -b white | kitten icat --stdin=yes --transfer-mode=stream --align=left
-  elif command -v chafa >/dev/null; then
-    inline_icons "$svg" | rsvg-convert -w 1400 -b white | chafa -
+    render | kitten icat --stdin=yes --transfer-mode=stream --align=left
   else
-    die "install 'chafa' to draw images in this terminal."
+    need chafa
+    # tmux drops images without this option. Set it for this pane only.
+    if [[ -n ${TMUX:-} ]]; then tmux set -p -t "$TMUX_PANE" allow-passthrough on; fi
+    render | chafa -
   fi
   echo "Layers: ${names[*]}"
 }
 
 case ${1:-help} in
-  flash) shift; cmd_flash "$@" ;;
-  show) shift; cmd_show "$@" ;;
+  flash) shift; use_mise; cmd_flash "$@" ;;
+  show) shift; use_mise; cmd_show "$@" ;;
   keys) instructions right; instructions left ;;
   help | -h | --help) usage ;;
   *) usage >&2; exit 2 ;;
